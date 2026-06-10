@@ -16,7 +16,7 @@ using BookApp.Helpers;
 using BookApp.Models.Entities;
 using Microsoft.EntityFrameworkCore;
 
-namespace BookApp.Window
+namespace BookApp.View
 {
     /// <summary>
     /// Interaction logic for LoginWindow.xaml

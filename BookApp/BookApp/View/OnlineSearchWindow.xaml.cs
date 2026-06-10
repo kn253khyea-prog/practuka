@@ -12,14 +12,14 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
 
-namespace BookApp.Window
+namespace BookApp.View
 {
     /// <summary>
-    /// Interaction logic for BookWindow.xaml
+    /// Interaction logic for OnlineSearchWindow.xaml
     /// </summary>
-    public partial class BookWindow : Window
+    public partial class OnlineSearchWindow : Window
     {
-        public BookWindow()
+        public OnlineSearchWindow()
         {
             InitializeComponent();
         }
