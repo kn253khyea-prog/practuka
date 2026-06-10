@@ -85,7 +85,7 @@ namespace BookApp.View
                     await db.SaveChangesAsync();
 
                     MessageBox.Show("Реєстрація успішна! Тепер ви можете увійти.", "Успіх", MessageBoxButton.OK, MessageBoxImage.Information);
-                    MainWindow mainWindow = new MainWindow();
+                    MainWindow mainWindow = new MainWindow(newUser);
                     mainWindow.Show();
                     this.Close();
                 }

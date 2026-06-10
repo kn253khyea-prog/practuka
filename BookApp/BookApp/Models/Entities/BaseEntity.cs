@@ -6,8 +6,8 @@ using System.Threading.Tasks;
 
 namespace BookApp.Models.Entities
 {
-    internal class BaseEntity
+    public class BaseEntity
     {
-        public int Id { get; set; }
+       public int Id { get; set; }
     }
 }

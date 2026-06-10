@@ -1,4 +1,5 @@
-﻿using System.Text;
+﻿using BookApp.Models.Entities;
+using System.Text;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
@@ -16,9 +17,13 @@ namespace BookApp
     /// </summary>
     public partial class MainWindow : Window
     {
-        public MainWindow()
+        private readonly User currentUser;
+        public MainWindow(User user)
         {
+            currentUser = user;
             InitializeComponent();
+            MessageBox.Show(currentUser.Email);
         }
+
     }
 }

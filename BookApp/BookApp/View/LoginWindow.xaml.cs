@@ -18,9 +18,6 @@ using Microsoft.EntityFrameworkCore;
 
 namespace BookApp.View
 {
-    /// <summary>
-    /// Interaction logic for LoginWindow.xaml
-    /// </summary>
     public partial class LoginWindow : Window
     {
         private readonly PasswordHasher _passwordHasher;
@@ -52,7 +49,7 @@ namespace BookApp.View
                     if (user != null)
                     {
                         MessageBox.Show($"Успішний вхід! Вітаємо, {user.Name}.", "Успіх", MessageBoxButton.OK, MessageBoxImage.Information);
-                        MainWindow mainWindow = new MainWindow();
+                        MainWindow mainWindow = new MainWindow(user);
                         mainWindow.Show();
                         this.Close(); 
                     }
