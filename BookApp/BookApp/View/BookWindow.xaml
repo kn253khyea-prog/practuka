@@ -2,11 +2,434 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:BookApp.View"
         mc:Ignorable="d"
-        Title="BookWindow" Height="450" Width="800">
-    <Grid>
-        
-    </Grid>
+        Title="Додати книгу"
+        Height="690"
+        Width="520"
+        Background="#F4EFEA"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize"
+        FontFamily="Segoe UI">
+
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="pack://application:,,,/MaterialDesignThemes.Wpf;component/Themes/MaterialDesignTheme.Light.xaml"/>
+                <ResourceDictionary Source="pack://application:,,,/MaterialDesignThemes.Wpf;component/Themes/MaterialDesignTheme.Button.xaml"/>
+                <ResourceDictionary Source="pack://application:,,,/MaterialDesignThemes.Wpf;component/Themes/MaterialDesignTheme.ComboBox.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+
+            <Style x:Key="LabelTextStyle" TargetType="TextBlock">
+                <Setter Property="FontSize" Value="13"/>
+                <Setter Property="Foreground" Value="#4F4A63"/>
+                <Setter Property="FontWeight" Value="SemiBold"/>
+                <Setter Property="Margin" Value="0,0,0,5"/>
+            </Style>
+
+            <Style x:Key="SimpleTextBoxStyle" TargetType="TextBox">
+                <Setter Property="Background" Value="Transparent"/>
+                <Setter Property="BorderThickness" Value="0"/>
+                <Setter Property="FontSize" Value="14"/>
+                <Setter Property="Foreground" Value="#1F2033"/>
+                <Setter Property="VerticalContentAlignment" Value="Center"/>
+            </Style>
+
+            <Style x:Key="SimpleComboBoxStyle" TargetType="ComboBox">
+                <Setter Property="Background" Value="Transparent"/>
+                <Setter Property="BorderThickness" Value="0"/>
+                <Setter Property="FontSize" Value="14"/>
+                <Setter Property="Foreground" Value="#1F2033"/>
+                <Setter Property="VerticalContentAlignment" Value="Center"/>
+            </Style>
+        </ResourceDictionary>
+    </Window.Resources>
+
+    <Border Background="#FFFCFA"
+            CornerRadius="16"
+            Margin="18"
+            BorderBrush="#DDD4CF"
+            BorderThickness="1">
+
+        <Grid Margin="22">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- Верхня частина -->
+            <Grid Grid.Row="0" Margin="0,0,0,18">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <Border Background="#EEEAF8"
+                            Width="42"
+                            Height="42"
+                            CornerRadius="12"
+                            Margin="0,0,12,0">
+                        <materialDesign:PackIcon Kind="BookOpenPageVariant"
+                                                 Width="24"
+                                                 Height="24"
+                                                 Foreground="#3E386B"
+                                                 HorizontalAlignment="Center"
+                                                 VerticalAlignment="Center"/>
+                    </Border>
+
+                    <StackPanel>
+                        <TextBlock Text="Додати книгу"
+                                   FontSize="22"
+                                   FontWeight="SemiBold"
+                                   Foreground="#1F2033"/>
+
+                        <TextBlock Text="Заповніть основну інформацію про книгу"
+                                   FontSize="13"
+                                   Foreground="#77717F"
+                                   Margin="0,3,0,0"/>
+                    </StackPanel>
+                </StackPanel>
+
+                <Button Grid.Column="1"
+                        Width="32"
+                        Height="32"
+                        Background="Transparent"
+                        BorderThickness="0"
+                        Cursor="Hand"
+                        >
+                    <materialDesign:PackIcon Kind="Close"
+                                             Width="22"
+                                             Height="22"
+                                             Foreground="#3E386B"/>
+                </Button>
+            </Grid>
+
+            <!-- ISBN / онлайн-пошук -->
+            <Border Grid.Row="1"
+                    Background="#F4F0EE"
+                    CornerRadius="12"
+                    Padding="12"
+                    BorderBrush="#DED6D1"
+                    BorderThickness="1"
+                    Margin="0,0,0,16">
+
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Text="ISBN або швидкий пошук"
+                               Style="{StaticResource LabelTextStyle}"/>
+
+                    <Grid Grid.Row="1">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="12"/>
+                            <ColumnDefinition Width="110"/>
+                        </Grid.ColumnDefinitions>
+
+                        <Border Grid.Column="0"
+                                Background="#FAF8F7"
+                                BorderBrush="#CFC7C2"
+                                BorderThickness="1"
+                                CornerRadius="7"
+                                Height="38">
+                            <Grid Margin="9,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+
+                                <materialDesign:PackIcon Kind="Magnify"
+                                                         Width="19"
+                                                         Height="19"
+                                                         Foreground="#8A8490"
+                                                         VerticalAlignment="Center"
+                                                         Margin="0,0,8,0"/>
+
+                                <TextBox x:Name="IsbnTextBox"
+                                         Grid.Column="1"
+                                         Style="{StaticResource SimpleTextBoxStyle}"
+                                         ToolTip="Можна залишити порожнім"/>
+                            </Grid>
+                        </Border>
+
+                        <Button Grid.Column="2"
+                                Content="Знайти"
+                                Height="38"
+                                Background="#FDFBFA"
+                                Foreground="#3E386B"
+                                BorderBrush="#3E386B"
+                                BorderThickness="1"
+                                FontWeight="SemiBold"
+                                Cursor="Hand"
+                                />
+                    </Grid>
+                </Grid>
+            </Border>
+
+            <!-- Основна форма -->
+            <ScrollViewer Grid.Row="2"
+                          VerticalScrollBarVisibility="Auto"
+                          Padding="0,0,5,0">
+
+                <StackPanel>
+
+                    <!-- Назва -->
+                    <TextBlock Text="Назва книги *" Style="{StaticResource LabelTextStyle}"/>
+                    <Border Background="#FAF8F7"
+                            BorderBrush="#CFC7C2"
+                            BorderThickness="1"
+                            CornerRadius="7"
+                            Height="40"
+                            Margin="0,0,0,12">
+                        <Grid Margin="9,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <materialDesign:PackIcon Kind="BookOpenPageVariant"
+                                                     Width="18"
+                                                     Height="18"
+                                                     Foreground="#8A8490"
+                                                     VerticalAlignment="Center"
+                                                     Margin="0,0,8,0"/>
+
+                            <TextBox x:Name="TitleTextBox"
+                                     Grid.Column="1"
+                                     Style="{StaticResource SimpleTextBoxStyle}"
+                                     ToolTip="Введіть назву книги"/>
+                        </Grid>
+                    </Border>
+
+                    <!-- Автор -->
+                    <TextBlock Text="Автор *" Style="{StaticResource LabelTextStyle}"/>
+                    <Border Background="#FAF8F7"
+                            BorderBrush="#CFC7C2"
+                            BorderThickness="1"
+                            CornerRadius="7"
+                            Height="40"
+                            Margin="0,0,0,12">
+                        <Grid Margin="9,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <materialDesign:PackIcon Kind="AccountOutline"
+                                                     Width="18"
+                                                     Height="18"
+                                                     Foreground="#8A8490"
+                                                     VerticalAlignment="Center"
+                                                     Margin="0,0,8,0"/>
+
+                            <TextBox x:Name="AuthorTextBox"
+                                     Grid.Column="1"
+                                     Style="{StaticResource SimpleTextBoxStyle}"
+                                     ToolTip="Введіть автора"/>
+                        </Grid>
+                    </Border>
+
+                    <!-- Рік і сторінки -->
+                    <Grid Margin="0,0,0,12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="12"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="Рік видання" Style="{StaticResource LabelTextStyle}"/>
+                            <Border Background="#FAF8F7"
+                                    BorderBrush="#CFC7C2"
+                                    BorderThickness="1"
+                                    CornerRadius="7"
+                                    Height="40">
+                                <TextBox x:Name="YearTextBox"
+                                         Margin="10,0"
+                                         Style="{StaticResource SimpleTextBoxStyle}"
+                                         ToolTip="Напр., 2020"/>
+                            </Border>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Text="Кількість сторінок" Style="{StaticResource LabelTextStyle}"/>
+                            <Border Background="#FAF8F7"
+                                    BorderBrush="#CFC7C2"
+                                    BorderThickness="1"
+                                    CornerRadius="7"
+                                    Height="40">
+                                <TextBox x:Name="PagesTextBox"
+                                         Margin="10,0"
+                                         Style="{StaticResource SimpleTextBoxStyle}"
+                                         ToolTip="Напр., 350"/>
+                            </Border>
+                        </StackPanel>
+                    </Grid>
+
+                    <!-- Жанр і статус -->
+                    <Grid Margin="0,0,0,12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="12"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="Жанр" Style="{StaticResource LabelTextStyle}"/>
+                            <Border Background="#FAF8F7"
+                                    BorderBrush="#CFC7C2"
+                                    BorderThickness="1"
+                                    CornerRadius="7"
+                                    Height="40">
+                                <ComboBox x:Name="GenreComboBox"
+                                          Margin="8,0"
+                                          Style="{StaticResource SimpleComboBoxStyle}">
+                                    <ComboBoxItem Content="Фентезі"/>
+                                    <ComboBoxItem Content="Наукова фантастика"/>
+                                    <ComboBoxItem Content="Детектив"/>
+                                    <ComboBoxItem Content="Роман"/>
+                                    <ComboBoxItem Content="Психологія"/>
+                                    <ComboBoxItem Content="Навчальна література"/>
+                                </ComboBox>
+                            </Border>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Text="Статус читання" Style="{StaticResource LabelTextStyle}"/>
+                            <Border Background="#FAF8F7"
+                                    BorderBrush="#CFC7C2"
+                                    BorderThickness="1"
+                                    CornerRadius="7"
+                                    Height="40">
+                                <ComboBox x:Name="StatusComboBox"
+                                          Margin="8,0"
+                                          Style="{StaticResource SimpleComboBoxStyle}"
+                                          SelectedIndex="0">
+                                    <ComboBoxItem Content="Заплановано"/>
+                                    <ComboBoxItem Content="Читається"/>
+                                    <ComboBoxItem Content="Прочитано"/>
+                                    <ComboBoxItem Content="Покинуто"/>
+                                </ComboBox>
+                            </Border>
+                        </StackPanel>
+                    </Grid>
+
+                    <!-- Мова і видавництво -->
+                    <Grid Margin="0,0,0,12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="12"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="Мова" Style="{StaticResource LabelTextStyle}"/>
+                            <Border Background="#FAF8F7"
+                                    BorderBrush="#CFC7C2"
+                                    BorderThickness="1"
+                                    CornerRadius="7"
+                                    Height="40">
+                                <TextBox x:Name="LanguageTextBox"
+                                         Margin="10,0"
+                                         Style="{StaticResource SimpleTextBoxStyle}"
+                                         ToolTip="Напр., Українська"/>
+                            </Border>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Text="Видавництво" Style="{StaticResource LabelTextStyle}"/>
+                            <Border Background="#FAF8F7"
+                                    BorderBrush="#CFC7C2"
+                                    BorderThickness="1"
+                                    CornerRadius="7"
+                                    Height="40">
+                                <TextBox x:Name="PublisherTextBox"
+                                         Margin="10,0"
+                                         Style="{StaticResource SimpleTextBoxStyle}"
+                                         ToolTip="Напр., КСД"/>
+                            </Border>
+                        </StackPanel>
+                    </Grid>
+
+                    <!-- Оцінка -->
+                    <TextBlock Text="Оцінка" Style="{StaticResource LabelTextStyle}"/>
+                    <Border Background="#FAF8F7"
+                            BorderBrush="#CFC7C2"
+                            BorderThickness="1"
+                            CornerRadius="7"
+                            Height="42"
+                            Margin="0,0,0,12">
+                        <StackPanel Orientation="Horizontal"
+                                    VerticalAlignment="Center"
+                                    Margin="10,0">
+                            <materialDesign:PackIcon Kind="StarOutline" Width="24" Height="24" Foreground="#B18A32" Margin="0,0,8,0"/>
+                            <materialDesign:PackIcon Kind="StarOutline" Width="24" Height="24" Foreground="#B18A32" Margin="0,0,8,0"/>
+                            <materialDesign:PackIcon Kind="StarOutline" Width="24" Height="24" Foreground="#B18A32" Margin="0,0,8,0"/>
+                            <materialDesign:PackIcon Kind="StarOutline" Width="24" Height="24" Foreground="#B18A32" Margin="0,0,8,0"/>
+                            <materialDesign:PackIcon Kind="StarOutline" Width="24" Height="24" Foreground="#B18A32"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Нотатка -->
+                    <TextBlock Text="Нотатка" Style="{StaticResource LabelTextStyle}"/>
+                    <Border Background="#FAF8F7"
+                            BorderBrush="#CFC7C2"
+                            BorderThickness="1"
+                            CornerRadius="7"
+                            Height="82"
+                            Margin="0,0,0,12">
+                        <TextBox x:Name="NoteTextBox"
+                                 Margin="10,8"
+                                 Background="Transparent"
+                                 BorderThickness="0"
+                                 TextWrapping="Wrap"
+                                 AcceptsReturn="True"
+                                 FontSize="14"
+                                 Foreground="#1F2033"
+                                 ToolTip="Коротка нотатка про книгу"/>
+                    </Border>
+
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- Кнопки -->
+            <Grid Grid.Row="3" Margin="0,18,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="12"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <Button Grid.Column="0"
+                        Content="на головну"
+                        Height="42"
+                        Background="#EEE9E6"
+                        Foreground="#3E386B"
+                        BorderThickness="0"
+                        FontSize="14"
+                        FontWeight="SemiBold"
+                        Cursor="Hand"
+                        />
+
+                <Button Grid.Column="2"
+                        Content="Додати книгу"
+                        Height="42"
+                        Background="#3E386B"
+                        Foreground="White"
+                        BorderThickness="0"
+                        FontSize="14"
+                        FontWeight="SemiBold"
+                        Cursor="Hand"
+                        Click="SaveBookButton_Click"/>
+            </Grid>
+        </Grid>
+    </Border>
 </Window>

@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace BookApp.Models.Entities
 {
-    internal class ReadingRecord:BaseEntity
+    public class ReadingRecord:BaseEntity
     {
         public int BookId { get; set; }
 

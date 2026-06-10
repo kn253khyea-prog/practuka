@@ -7,13 +7,13 @@ using System.Threading.Tasks;
 
 namespace BookApp.Models.Entities
 {
-    internal class Book:BaseEntity
+    public class Book:BaseEntity
     {
         public string Title { get; set; } = string.Empty;
 
-        public int? PublicationYear { get; set; }
+        public int? Year { get; set; }
 
-        public int? PageCount { get; set; }
+        public int? Pages { get; set; }
 
         public string? Description { get; set; }
 
@@ -39,7 +39,7 @@ namespace BookApp.Models.Entities
 
         public Genre? Genre { get; set; }
 
-        public List<BookAuthor> BookAuthors { get; set; } = new();
+        public List<BookAuthor> Authors { get; set; } = new();
 
         public ReadingRecord? ReadingRecord { get; set; }
     }

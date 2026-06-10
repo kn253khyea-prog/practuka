@@ -40,7 +40,7 @@ namespace BookApp.Data
 
             modelBuilder.Entity<BookAuthor>()
                 .HasOne(bookAuthor => bookAuthor.Book)
-                .WithMany(book => book.BookAuthors)
+                .WithMany(book => book.Authors)
                 .HasForeignKey(bookAuthor => bookAuthor.BookId);
 
             modelBuilder.Entity<BookAuthor>()

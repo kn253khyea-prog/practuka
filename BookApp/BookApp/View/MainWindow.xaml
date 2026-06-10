@@ -7,6 +7,10 @@
         mc:Ignorable="d"
         Title="MainWindow" Height="450" Width="800">
     <Grid>
+        <DataGrid x:Name="BooksGrid"
+          AutoGenerateColumns="True"
+          Margin="20"/>
+        <Button x:Name="AddBook" Background="Black" Margin="308,392,308,10 " Click="AddBook_Click"/>
 
     </Grid>
 </Window>

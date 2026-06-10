@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace BookApp.Models.Enums
 {
-    internal enum ReadingStatus
+    public enum ReadingStatus
     {
      Planned, 
      Reading,

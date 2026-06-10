@@ -1,29 +1,53 @@
 ﻿using BookApp.Models.Entities;
-using System.Text;
+using BookApp.Services;
+using BookApp.View;
+using System.Collections.ObjectModel;
 using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
 
 namespace BookApp
 {
-    /// <summary>
-    /// Interaction logic for MainWindow.xaml
-    /// </summary>
     public partial class MainWindow : Window
     {
         private readonly User currentUser;
+
+        private ObservableCollection<Book> shelf = new ObservableCollection<Book>();
+
+        private BookService bookService = new BookService();
+
         public MainWindow(User user)
         {
-            currentUser = user;
             InitializeComponent();
-            MessageBox.Show(currentUser.Email);
+
+            currentUser = user;
+
+            LoadBooks();
         }
 
+        
+        private void LoadBooks()
+        {
+            shelf = bookService.GetBooksByUser(currentUser.Id);
+
+            BooksGrid.ItemsSource = shelf;
+        }
+
+        // Відкриття вікна додавання книги
+        private void AddBook_Click(object sender, RoutedEventArgs e)
+        {
+            BookWindow addBookWindow = new BookWindow();
+
+            this.Hide();
+
+            bool? result = addBookWindow.ShowDialog();
+
+            this.Show();
+
+            if (result == true && addBookWindow.newbook != null)
+            {
+                bookService.AddBook(addBookWindow.newbook, currentUser.Id);
+
+                LoadBooks();
+            }
+        }
     }
 }

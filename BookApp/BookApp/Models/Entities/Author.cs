@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace BookApp.Models.Entities
 {
-    internal class Author: BaseEntity
+    public class Author: BaseEntity
     {
         public string FullName { get; set; } = string.Empty;
 
