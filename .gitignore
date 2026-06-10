@@ -1,0 +1,36 @@
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Build
+bin/
+obj/
+
+# ReSharper
+_ReSharper*/
+*.DotSettings.user
+
+# База даних
+*.db
+*.sqlite
+*.sqlite3
+
+# EF Core
+Migrations/*/bin/
+Migrations/*/obj/
+
+# Логи
+*.log
+
+# Тимчасові файли
+*.tmp
+*.temp
+
+# Windows
+Thumbs.db
+Desktop.ini
+
+# Rider
+.idea/
