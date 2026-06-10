@@ -8,8 +8,6 @@
     <UseWPF>true</UseWPF>
   </PropertyGroup>
 
- Updated upstream
-
   <ItemGroup>
     <Folder Include="Services\" />
   </ItemGroup>
@@ -24,5 +22,4 @@
     </PackageReference>
   </ItemGroup>
 
-Stashed changes
 </Project>
