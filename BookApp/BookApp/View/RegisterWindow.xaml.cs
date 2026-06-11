@@ -16,11 +16,8 @@ using BookApp.Helpers;
 using BookApp.Models.Entities;
 using Microsoft.EntityFrameworkCore;
 
-namespace BookApp.Window
+namespace BookApp.View
 {
-    /// <summary>
-    /// Interaction logic for RegisterWindow.xaml
-    /// </summary>
     public partial class RegisterWindow : Window
     {
         private readonly PasswordHasher _passwordHasher;
@@ -88,7 +85,7 @@ namespace BookApp.Window
                     await db.SaveChangesAsync();
 
                     MessageBox.Show("Реєстрація успішна! Тепер ви можете увійти.", "Успіх", MessageBoxButton.OK, MessageBoxImage.Information);
-                    MainWindow mainWindow = new MainWindow();
+                    MainWindow mainWindow = new MainWindow(newUser);
                     mainWindow.Show();
                     this.Close();
                 }
