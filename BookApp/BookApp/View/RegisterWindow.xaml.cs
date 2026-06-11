@@ -15,6 +15,7 @@ using BookApp.Data;
 using BookApp.Helpers;
 using BookApp.Models.Entities;
 using Microsoft.EntityFrameworkCore;
+using BookApp.Views;
 
 namespace BookApp.View
 {

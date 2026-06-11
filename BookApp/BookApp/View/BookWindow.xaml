@@ -394,7 +394,7 @@
                 </Grid.ColumnDefinitions>
 
                 <Button Grid.Column="0"
-                        Content="на головну"
+                        Content="На головну"
                         Height="42"
                         Background="#EEE9E6"
                         Foreground="#3E386B"
