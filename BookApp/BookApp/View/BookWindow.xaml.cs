@@ -21,6 +21,7 @@ namespace BookApp.View
     public partial class BookWindow : Window
     {
         public Book newbook { get; private set; }
+        public string Genretext { get; private set; }=string.Empty;
         public BookWindow()
         {
             InitializeComponent();
@@ -36,7 +37,7 @@ namespace BookApp.View
             string author = AuthorTextBox.Text.Trim();
             string isbn = IsbnTextBox.Text.Trim();
             string status = GetComboBoxText(StatusComboBox);
-            string genre = GetComboBoxText(GenreComboBox);
+            Genretext = Genres.Text.Trim();
 
             if (string.IsNullOrWhiteSpace(title))
             {
@@ -47,6 +48,11 @@ namespace BookApp.View
             if (string.IsNullOrWhiteSpace(author))
             {
                 MessageBox.Show("Введіть автора книги.");
+                return;
+            }
+            if (string.IsNullOrWhiteSpace(Genretext))
+            {
+                MessageBox.Show("Введіть жанри книги.");
                 return;
             }
 
@@ -84,10 +90,11 @@ namespace BookApp.View
                 Title = title,
                // Authors = author,
                 Year = year,
-                Pages = pages,
+                PageCount = pages,
                 ISBN = isbn,
                 ReadingStatus = ReadingStatus.Planned,
-                AddedDate = DateTime.Now
+                AddedDate = DateTime.Now,
+                
             };
 
             DialogResult = true;
@@ -105,9 +112,6 @@ namespace BookApp.View
             return comboBox.Text;
         }
 
-        public static implicit operator BookWindow(Book v)
-        {
-            throw new NotImplementedException();
-        }
+       
     }
 }

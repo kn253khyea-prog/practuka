@@ -11,14 +11,29 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace BookApp.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20260609170317_AddUserSeed")]
-    partial class AddUserSeed
+    [Migration("20260611185116_RemoveGenreIdFromBook")]
+    partial class RemoveGenreIdFromBook
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
             modelBuilder.HasAnnotation("ProductVersion", "8.0.0");
+
+            modelBuilder.Entity("BookApp.Models.BookGenresID", b =>
+                {
+                    b.Property<int>("BookId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("GenreId")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("BookId", "GenreId");
+
+                    b.HasIndex("GenreId");
+
+                    b.ToTable("bookGenres");
+                });
 
             modelBuilder.Entity("BookApp.Models.Entities.Author", b =>
                 {
@@ -59,9 +74,6 @@ namespace BookApp.Migrations
                     b.Property<string>("Description")
                         .HasColumnType("TEXT");
 
-                    b.Property<int?>("GenreId")
-                        .HasColumnType("INTEGER");
-
                     b.Property<string>("ISBN")
                         .HasColumnType("TEXT");
 
@@ -69,9 +81,6 @@ namespace BookApp.Migrations
                         .HasColumnType("INTEGER");
 
                     b.Property<int?>("PageCount")
-                        .HasColumnType("INTEGER");
-
-                    b.Property<int?>("PublicationYear")
                         .HasColumnType("INTEGER");
 
                     b.Property<int?>("Rating")
@@ -87,9 +96,10 @@ namespace BookApp.Migrations
                     b.Property<int>("UserId")
                         .HasColumnType("INTEGER");
 
-                    b.HasKey("Id");
+                    b.Property<int?>("Year")
+                        .HasColumnType("INTEGER");
 
-                    b.HasIndex("GenreId");
+                    b.HasKey("Id");
 
                     b.HasIndex("UserId");
 
@@ -176,30 +186,34 @@ namespace BookApp.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Users");
+                });
 
-                    b.HasData(
-                        new
-                        {
-                            Id = 1,
-                            Email = "test@email.com",
-                            Name = "Микола",
-                            Password = "03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4"
-                        });
+            modelBuilder.Entity("BookApp.Models.BookGenresID", b =>
+                {
+                    b.HasOne("BookApp.Models.Entities.Book", "Book")
+                        .WithMany("bookGenres")
+                        .HasForeignKey("BookId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("BookApp.Models.Entities.Genre", "Genre")
+                        .WithMany("bookGenres")
+                        .HasForeignKey("GenreId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Book");
+
+                    b.Navigation("Genre");
                 });
 
             modelBuilder.Entity("BookApp.Models.Entities.Book", b =>
                 {
-                    b.HasOne("BookApp.Models.Entities.Genre", "Genre")
-                        .WithMany("Books")
-                        .HasForeignKey("GenreId");
-
                     b.HasOne("BookApp.Models.Entities.User", "User")
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
-
-                    b.Navigation("Genre");
 
                     b.Navigation("User");
                 });
@@ -213,7 +227,7 @@ namespace BookApp.Migrations
                         .IsRequired();
 
                     b.HasOne("BookApp.Models.Entities.Book", "Book")
-                        .WithMany("BookAuthors")
+                        .WithMany("Authors")
                         .HasForeignKey("BookId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -241,14 +255,16 @@ namespace BookApp.Migrations
 
             modelBuilder.Entity("BookApp.Models.Entities.Book", b =>
                 {
-                    b.Navigation("BookAuthors");
+                    b.Navigation("Authors");
 
                     b.Navigation("ReadingRecord");
+
+                    b.Navigation("bookGenres");
                 });
 
             modelBuilder.Entity("BookApp.Models.Entities.Genre", b =>
                 {
-                    b.Navigation("Books");
+                    b.Navigation("bookGenres");
                 });
 #pragma warning restore 612, 618
         }

@@ -270,6 +270,7 @@
                                          Margin="10,0"
                                          Style="{StaticResource SimpleTextBoxStyle}"
                                          ToolTip="Напр., 350"/>
+                                
                             </Border>
                         </StackPanel>
                     </Grid>
@@ -284,22 +285,6 @@
 
                         <StackPanel Grid.Column="0">
                             <TextBlock Text="Жанр" Style="{StaticResource LabelTextStyle}"/>
-                            <Border Background="#FAF8F7"
-                                    BorderBrush="#CFC7C2"
-                                    BorderThickness="1"
-                                    CornerRadius="7"
-                                    Height="40">
-                                <ComboBox x:Name="GenreComboBox"
-                                          Margin="8,0"
-                                          Style="{StaticResource SimpleComboBoxStyle}">
-                                    <ComboBoxItem Content="Фентезі"/>
-                                    <ComboBoxItem Content="Наукова фантастика"/>
-                                    <ComboBoxItem Content="Детектив"/>
-                                    <ComboBoxItem Content="Роман"/>
-                                    <ComboBoxItem Content="Психологія"/>
-                                    <ComboBoxItem Content="Навчальна література"/>
-                                </ComboBox>
-                            </Border>
                         </StackPanel>
 
                         <StackPanel Grid.Column="2">
@@ -418,6 +403,10 @@
                         FontWeight="SemiBold"
                         Cursor="Hand"
                         />
+                <TextBox x:Name="Genres"
+         Margin="0,-132,20,132"
+         Style="{StaticResource SimpleTextBoxStyle}"
+         ToolTip="Напр., 2020"/>
 
                 <Button Grid.Column="2"
                         Content="Додати книгу"

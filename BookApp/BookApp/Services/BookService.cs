@@ -1,4 +1,5 @@
 ﻿using BookApp.Data;
+using BookApp.Models;
 using BookApp.Models.Entities;
 using System;
 using System.Collections.ObjectModel;
@@ -33,8 +34,8 @@ namespace BookApp.Services
             }
         }
 
-       
-        public void AddBook(Book book, int userId)
+
+        public void AddBook(Book book, int userId, string genresText)
         {
             try
             {
@@ -42,11 +43,49 @@ namespace BookApp.Services
 
                 context.Books.Add(book);
                 context.SaveChanges();
+
+                if (!string.IsNullOrWhiteSpace(genresText))
+                {
+                    var genreNames = genresText
+                        .Split(',', StringSplitOptions.RemoveEmptyEntries)
+                        .Select(g => g.Trim())
+                        .Where(g => g.Length > 0)
+                        .Distinct(StringComparer.OrdinalIgnoreCase)
+                        .ToList();
+
+                    foreach (var genreName in genreNames)
+                    {
+                        var genre = context.Genres
+                            .FirstOrDefault(g => g.Name.ToLower() == genreName.ToLower());
+
+                        if (genre == null)
+                        {
+                            genre = new Genre
+                            {
+                                Name = genreName
+                            };
+
+                            context.Genres.Add(genre);
+                            context.SaveChanges();
+                        }
+
+                        var bookGenre = new BookGenresID
+                        {
+                            BookId = book.Id,
+                            GenreId = genre.Id
+                        };
+
+                        context.bookGenres.Add(bookGenre);
+                    }
+
+                    context.SaveChanges();
+                }
             }
             catch (Exception ex)
             {
                 throw new Exception("Не вдалося додати книгу: " + ex.Message);
             }
         }
+
     }
 }

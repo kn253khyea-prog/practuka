@@ -1,4 +1,5 @@
-﻿using BookApp.Models.Entities;//для моїх класів
+﻿using BookApp.Models;
+using BookApp.Models.Entities;//для моїх класів
 using Microsoft.EntityFrameworkCore;
 using System;
 using System.Text;
@@ -13,7 +14,7 @@ namespace BookApp.Data
         public DbSet<Author> Authors { get; set; } = null!;
         public DbSet<ReadingRecord> ReadingRecords { get; set; } = null!;
         public DbSet<BookAuthor> BookAuthors { get; set; } = null!;
-
+        public DbSet<BookGenresID> bookGenres { get; set; } = null!;
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
             string dataDirectory = System.IO.Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Data");//шлях до папки дата
@@ -47,16 +48,26 @@ namespace BookApp.Data
                 .HasOne(bookAuthor => bookAuthor.Author)
                 .WithMany(author => author.BookAuthors)
                 .HasForeignKey(bookAuthor => bookAuthor.AuthorId);
+            modelBuilder.Entity<BookGenresID>()
+          .HasKey(bg => new
+          {
+              bg.BookId,
+              bg.GenreId
+          });
 
             modelBuilder.Entity<Book>()
                 .HasOne(book => book.User)
                 .WithMany()
                 .HasForeignKey(book => book.UserId);
+            modelBuilder.Entity<BookGenresID>()
+                    .HasOne(bg => bg.Book)
+                   .WithMany(b => b.bookGenres)
+                    .HasForeignKey(bg => bg.BookId);
 
-            modelBuilder.Entity<Book>()
-                .HasOne(book => book.Genre)
-                .WithMany(genre => genre.Books)
-                .HasForeignKey(book => book.GenreId);
+            modelBuilder.Entity<BookGenresID>()
+                .HasOne(bg => bg.Genre)
+                .WithMany(g => g.bookGenres)
+                .HasForeignKey(bg => bg.GenreId);
 
             modelBuilder.Entity<ReadingRecord>()
                 .HasOne(readingRecord => readingRecord.Book)
@@ -65,15 +76,7 @@ namespace BookApp.Data
 
             var hasher = new BookApp.Helpers.PasswordHasher();
 
-            modelBuilder.Entity<User>().HasData(
-                new User
-                {
-                    Id = 1,
-                    Name = "Микола",
-                    Email = "test@email.com",
-                    Password = hasher.HashPassword("1234") 
-                }
-            );
+           
         }
 
 

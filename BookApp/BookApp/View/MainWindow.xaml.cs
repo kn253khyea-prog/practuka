@@ -44,7 +44,7 @@ namespace BookApp
 
             if (result == true && addBookWindow.newbook != null)
             {
-                bookService.AddBook(addBookWindow.newbook, currentUser.Id);
+                bookService.AddBook(addBookWindow.newbook, currentUser.Id,addBookWindow.Genretext);
 
                 LoadBooks();
             }
